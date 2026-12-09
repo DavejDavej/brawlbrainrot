@@ -271,7 +271,7 @@ function push(e){const r=e.r,x0=(e.x-r)/T|0,x1=(e.x+r)/T|0,y0=(e.y-r)/T|0,y1=(e.
   if(d<r){if(d>0){e.x+=dx/d*(r-d);e.y+=dy/d*(r-d)}else e.x+=r}}
  e.x=Math.max(r,Math.min(curAW-r,e.x));e.y=Math.max(r,Math.min(curAH-r,e.y))}
 
-const TY={grunt:{hp:40,r:20,sp:105,col:'#a06bff',dmg:14,gems:2},gunner:{hp:30,r:18,sp:80,col:'#2ec4b6',dmg:14,gems:3},tank:{hp:170,r:31,sp:68,col:'#ff8c42',dmg:26,gems:12},boss:{hp:2600,r:72,sp:52,col:'#8a1c3a',dmg:38,gems:60},doomsday:{hp:5200,r:84,sp:58,col:'#315b43',dmg:48,gems:120},bomber:{hp:24,r:16,sp:150,col:'#ff4d4d',dmg:28,gems:2},blob:{hp:60,r:26,sp:70,col:'#7bd389',dmg:14,gems:3},mini:{hp:12,r:12,sp:130,col:'#a8e6b0',dmg:8,gems:1},sniper:{hp:26,r:17,sp:70,col:'#4b4b8a',dmg:22,gems:8},dragon:{hp:16000,r:115,sp:72,col:'#c0392b',dmg:60,gems:200},hydra:{hp:48000,r:136,sp:54,col:'#5a189a',dmg:80,gems:500},hydrakid:{hp:85,r:20,sp:165,col:'#8f4fd0',dmg:18,gems:3}};
+const TY={grunt:{hp:40,r:20,sp:105,col:'#a06bff',dmg:14,gems:2},gunner:{hp:30,r:18,sp:80,col:'#2ec4b6',dmg:14,gems:3},tank:{hp:170,r:31,sp:68,col:'#ff8c42',dmg:26,gems:12},boss:{hp:2600,r:72,sp:52,col:'#8a1c3a',dmg:38,gems:60},doomsday:{hp:2600,r:84,sp:58,col:'#315b43',dmg:48,gems:120},bomber:{hp:24,r:16,sp:150,col:'#ff4d4d',dmg:28,gems:2},blob:{hp:60,r:26,sp:70,col:'#7bd389',dmg:14,gems:3},mini:{hp:12,r:12,sp:130,col:'#a8e6b0',dmg:8,gems:1},sniper:{hp:26,r:17,sp:70,col:'#4b4b8a',dmg:22,gems:8},dragon:{hp:16000,r:115,sp:72,col:'#c0392b',dmg:60,gems:200},hydra:{hp:48000,r:136,sp:54,col:'#5a189a',dmg:80,gems:500},hydrakid:{hp:85,r:20,sp:165,col:'#8f4fd0',dmg:18,gems:3}};
 let st='ready',P,bl=[],eb=[],en=[],gm=[],pt=[],fl=[],fxs=[],cam={x:0,y:0},sh=0,time=0,spawnT=0,gems=0,chain=0,chainT=0,dashId=0;
 let kills=0,nextBoss=30,MP=null,mrand=Math.random,curAW=AW,curAH=AH,bossDmgRun={boss:0,dragon:0,hydra:0},bossSpawnTime={boss:0,dragon:0,hydra:0},survive90Done=false;
 const RP={isR:1,x:0,y:0,r:22,hp:9,max:9,kx:0,ky:0,fl:0,a:0,cd:0,t:0,k:'pvp'},R={x:0,y:0,tx:0,ty:0,a:0,hp:100,max:100,c:0,sup:0,hid:0};
@@ -379,7 +379,7 @@ function update(dt){
  P.hid=bushes.some(b=>Math.hypot(b.x-P.x,b.y-P.y)<b.r);
  if(!MP&&!LOC&&!survive90Done&&time>=90){survive90Done=true;questProg('survive90',1)}
  if(!MP&&!LOC&&dragonDue&&!en.some(e=>e.k==='dragon')){dragonDue=0;const dg=mkE('dragon',Math.max(200,Math.min(curAW-200,P.x+(P.x<curAW/2?500:-500))),Math.max(200,Math.min(curAH-200,P.y+(P.y<curAH/2?400:-400))));dg.hp=dg.max=16000;bossSpawnTime.dragon=time;bossDmgRun.dragon=0;en.push(dg);flo(P.x,P.y-100,'ULTRA BOSS: ENRAGED DRAGON!','#ff7a1a');snd(60,30,1.5,.25,'sawtooth');sh=18}
-  if(!MP&&!LOC&&kills>=nextBoss&&!en.some(e=>e.k==='doomsday'||e.k==='boss')){nextBoss+=40;const b=mkE('doomsday',Math.max(160,Math.min(curAW-160,P.x+(P.x<curAW/2?420:-420))),Math.max(160,Math.min(curAH-160,P.y+300)));b.hp=b.max=5200;bossSpawnTime.boss=time;bossDmgRun.boss=0;en.push(b);flo(P.x,P.y-105,'DOOM HAS ARRIVED! THE ARMORED TYRANT!','#65e58a');snd(55,28,1.5,.25,'sawtooth');sh=20}
+  if(!MP&&!LOC&&kills>=nextBoss&&!en.some(e=>e.k==='doomsday'||e.k==='boss')){nextBoss+=40;const b=mkE('doomsday',Math.max(160,Math.min(curAW-160,P.x+(P.x<curAW/2?420:-420))),Math.max(160,Math.min(curAH-160,P.y+300)));b.hp=b.max=2600;bossSpawnTime.boss=time;bossDmgRun.boss=0;en.push(b);flo(P.x,P.y-105,'DOOM HAS ARRIVED! THE ARMORED TYRANT!','#65e58a');snd(55,28,1.5,.25,'sawtooth');sh=20}
   if(MP||LOC){botT-=dt;if(botT<=0&&en.filter(e=>!e.isR).length<4){botT=4;spawnBot()}}
   if(!MP&&!LOC&&hydraDue&&!en.some(e=>e.k==='hydra')){hydraDue=0;const hy=mkE('hydra',Math.max(220,Math.min(curAW-220,P.x+(P.x<curAW/2?560:-560))),Math.max(220,Math.min(curAH-220,P.y+(P.y<curAH/2?460:-460))));hy.hp=hy.max=48000;bossSpawnTime.hydra=time;bossDmgRun.hydra=0;en.push(hy);flo(P.x,P.y-110,'FINAL BOSS: FURIOUS HYDRA (2X HP)!','#ff2bd6');snd(50,25,2,.3,'sawtooth');sh=24}
   if(!MP&&!LOC&&swarm>0){swT-=dt;if(swT<=0&&en.length<40){swT=.35;swarm--;spawnE('hydrakid')}}
@@ -440,6 +440,7 @@ else if(w==='skib'){P.sk=!P.sk;if(P.sk){for(let i=0;i<8;i++)mkb(i*P2/8,420,12,.6
 else if(w==='laser6'){const n=(P.six=!P.six)?6:7;for(let i=0;i<n;i++)mkb(a+(i-(n-1)/2)*.11,1500,22,.38,'laser')}
 else if(w==='laserskib'){for(let i=-1;i<=1;i++)mkb(a+i*.15,1500,23,.38,'laser');mkb(a,440,28,1.5,'hm')}
 else if(w==='shotgun')pellets(a,3,.34,12,720,.48);
+else if(w==='sniper')mkb(a,1650,52,1.05,'p');
 else if(w==='flame')mkb(a+(Math.random()-.5)*.25,520,9,.28,'p');
 else if(w==='meteor'){bomb(a,200,30,90,.5);bomb(a,300,30,90,.7);bomb(a,400,30,90,.9)}
 else if(w==='nova'){for(let i=0;i<12;i++)mkb(i*P2/12,340,18,.9,'p')}
@@ -566,7 +567,7 @@ function creator(){const c=$('btns');$('box').classList.add('wide');$('h').textC
  const sb=document.createElement('button');sb.className='alt';sb.textContent='Brush size';sb.onclick=()=>{sz=sz>=28?6:sz+8};row.appendChild(sb);
  const nm=document.createElement('input');nm.maxLength=16;nm.placeholder='Name';nm.style.width='200px';
  const mk=opts=>{const s=document.createElement('select');opts.forEach(o=>{const t=document.createElement('option');t.value=o[0];t.textContent=o[1];s.appendChild(t)});return s};
- const sw=mk([['shotgun','Weapon: shotgun'],['ice','Weapon: frost bolt'],['chain','Weapon: chain blast'],['homing','Weapon: homing'],['minigun','Weapon: minigun'],['lifesteal','Weapon: lifesteal'],['splitter','Weapon: triple spread'],['mortar','Weapon: mortar']]);
+ const sw=mk([['shotgun','Weapon: shotgun'],['sniper','Weapon: sniper rifle'],['ice','Weapon: frost bolt'],['chain','Weapon: chain blast'],['homing','Weapon: homing'],['minigun','Weapon: minigun'],['lifesteal','Weapon: lifesteal'],['splitter','Weapon: triple spread'],['mortar','Weapon: mortar']]);
  const ss=mk([['blast','Super: blast'],['heal','Super: heal + blast'],['storm','Super: storm'],['beam','Super: triple beam'],['swarm','Super: homing swarm'],['cleave','Super: cleave']]);
  const sa=mk([['bal','Build: balanced'],['tank','Build: tank'],['speed','Build: speedster'],['glass','Build: glass cannon']]);
  const ok=document.createElement('button');ok.textContent='Save pal (10000 gems)';
